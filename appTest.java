@@ -4,12 +4,11 @@ public class appTest{
   {
     int a=10;
     int b=20;
-    int c=a+b;
+    int sum=a+b;
 
     System.out.println("Testing java application");
     System.out.println("a:"+a);
     System.out.println("b:"+b);
-    System.out.println("c:"+c);
     System.out.println("Sum:"+sum);
 
     if(sum==30)
