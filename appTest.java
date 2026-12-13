@@ -15,6 +15,6 @@ public class program{
     if(sum==30)
       System.out.println("Test Passes");
     else
-      thow new RuntimeException("Test Failed");
+      throw new RuntimeException("Test Failed");
   }
 }
