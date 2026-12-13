@@ -10,7 +10,7 @@ pipeline{
 
     stage('Build'){
       steps{
-        echo 'Compiling Application"
+        echo 'Compiling Application'
         bat 'javac app.java appTest.java'
       }
     }
