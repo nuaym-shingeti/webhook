@@ -18,7 +18,7 @@ pipeline{
     stage('Test'){
       steps{
         echo 'Executing automated tests'
-        bath 'java -cpp.appTest'
+        bat 'java -cpp.appTest'
       }
     }
 
