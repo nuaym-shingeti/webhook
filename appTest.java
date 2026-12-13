@@ -10,10 +10,10 @@ public class program{
     System.out.println("a:"+a);
     System.out.println("b:"+b);
     System.out.println("c:"+c);
-    System.out.println("Sum:"+sum)
+    System.out.println("Sum:"+sum);
 
     if(sum==30)
-      System.out.println("Test Passes")
+      System.out.println("Test Passes");
     else
       thow new RuntimeException("Test Failed");
   }
