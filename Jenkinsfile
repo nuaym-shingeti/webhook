@@ -15,14 +15,14 @@ pipeline{
       }
     }
 
-    stages('Test'){
+    stage('Test'){
       steps{
         echo 'Running automated cases'
         bat 'java -cp . app.java'
       }
     }
 
-    stages('Running application'){
+    stage('Running application'){
       steps{
         echo 'Running application'
         bat 'java -cp . appTest.java'
