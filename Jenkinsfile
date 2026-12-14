@@ -1,42 +1,41 @@
 pipeline{
   agent any
-  
-    stages{
-      stage('Checkout'){
-        steps{
-          checkout scm
-        }
-      }
 
-      stage('Build'){
-        steps{
-          echo 'Compiling Java Application'
-          bat 'javac app.java appTest.java'
-        }
-      }
-
-      stage('Test'){
-        steps{
-          echo 'Executing automated tests'
-          bat 'java -cp . appTest'
-        }
-      }
-
-      stage('Running Application'){
-        steps{
-          echo 'Running Application'
-          bat 'java -cp . app'
-        }
+  stages{
+    stage('Checkout'){
+      steps{
+        checkout scm
       }
     }
 
-    post{
-      success {
-        echo 'Pipeline running successfully'
+    stage('Build'){
+      steps{
+        echo 'Compiling Application'
+        bat 'javac app.java appTest.java'
       }
-      failure {
-        echo 'Pipeline failed'
+    }
+
+    stages('Test'){
+      steps{
+        echo 'Running automated cases'
+        bat 'java -cp . app.java'
       }
+    }
+
+    stages('Running application'){
+      steps{
+        echo 'Running application'
+        bat 'java -cp . appTest.java'
+      }
+    }
+  }
+
+  post{
+    success{
+      echo 'Pipeline suucessfull'
+    }
+    failure{
+      echo 'Pipeline failed'
     }
   }
   
